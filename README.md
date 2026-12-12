@@ -12,3 +12,4 @@ Personal portfolio website built with HTML, CSS and vanilla JavaScript.
 2. In `index.html`, replace `YOUR_FORM_ID` in the contact form line with your Formspree form ID (leave `script.js` unchanged).
 3. Add `profile.jpg`, `field1.jpg`, `field2.jpg`, `field3.jpg` and `cv.pdf` to the same folder.
 4. Enable GitHub Pages under **Settings > Pages**.
+
