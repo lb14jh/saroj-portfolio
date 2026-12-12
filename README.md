@@ -13,3 +13,4 @@ Personal portfolio website built with HTML, CSS and vanilla JavaScript.
 3. Add `profile.jpg`, `field1.jpg`, `field2.jpg`, `field3.jpg` and `cv.pdf` to the same folder.
 4. Enable GitHub Pages under **Settings > Pages**.
 
+Site updated
