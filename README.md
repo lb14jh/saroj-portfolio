@@ -1,16 +1,20 @@
-# Saroj Gaire - Personal Portfolio
+<div align="center">
+<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
+</div>
 
-Personal portfolio website built with HTML, CSS and vanilla JavaScript.
+# Run and deploy your AI Studio app
 
-## Files
-- `index.html` - page content
-- `style.css` - design and layout
-- `script.js` - menu, page switching, gallery filter, contact form, chat assistant
+This contains everything you need to run your app locally.
 
-## Setup
-1. In `index.html`, replace `YOUR_EMAIL@example.com` and `YOUR-LINKEDIN` everywhere they appear.
-2. In `index.html`, replace `YOUR_FORM_ID` in the contact form line with your Formspree form ID (leave `script.js` unchanged).
-3. Add `profile.jpg`, `field1.jpg`, `field2.jpg`, `field3.jpg` and `cv.pdf` to the same folder.
-4. Enable GitHub Pages under **Settings > Pages**.
+View your app in AI Studio: https://ai.studio/apps/48cc34e3-16e8-4609-a79d-8f09f8ee33f4
 
-Site updated
+## Run Locally
+
+**Prerequisites:**  Node.js
+
+
+1. Install dependencies:
+   `npm install`
+2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
+3. Run the app:
+   `npm run dev`
