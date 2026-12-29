@@ -24,7 +24,7 @@
     <meta name="twitter:image" content="profile.jpg" />
     <link
       rel="icon"
-      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%2307112e'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' fill='%23c4362f' font-family='Georgia,serif' font-size='54' font-weight='bold'>S</text></svg>"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='18' fill='%230b1623'/><text x='50%' y='58%' dominant-baseline='middle' text-anchor='middle' fill='%23d9a441' font-family='Georgia,serif' font-size='54' font-weight='bold'>S</text></svg>"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -186,9 +186,9 @@
             <div class="about-right">
               <h3>Any Questions or Ideas?</h3>
               <small>Let's talk</small>
-              <a class="mail-arrow" href="mailto:sarojgaire2004@gmail.com">
-                sarojgaire2004@gmail.com <span>&rarr;</span>
-              </a>
+              <button type="button" class="mail-arrow direct-link" data-contact="email">
+                Send an Email <span>&rarr;</span>
+              </button>
             </div>
           </div>
         </div>
@@ -254,7 +254,6 @@
               <button type="button" data-f="SURVEY" role="tab" aria-selected="false">Survey</button>
             </div>
           </div>
-
           <div class="gal" id="gal">
             <figure data-t="RESEARCH">
               <img
@@ -269,7 +268,6 @@
                 Research on the Effect of NPK and Farm Manure on Marigold
               </figcaption>
             </figure>
-
             <figure data-t="RESEARCH">
               <img
                 src="field2.jpg"
@@ -283,7 +281,6 @@
                 Varietal Trial on Cowpea
               </figcaption>
             </figure>
-
             <figure class="gal-archival" data-t="SURVEY">
               <img
                 src="field1.jpg"
@@ -326,7 +323,6 @@
                 understand market behavior.
               </p>
             </div>
-
             <div class="skill-card">
               <div class="skill-top">
                 <div class="skill-badge" aria-hidden="true">O</div>
@@ -340,7 +336,6 @@
                 analyze data, and Word for reports.
               </p>
             </div>
-
             <div class="skill-card">
               <div class="skill-top">
                 <div class="skill-badge" aria-hidden="true">S</div>
@@ -354,7 +349,6 @@
                 and agribusiness at Agriculture and Forestry University.
               </p>
             </div>
-
             <div class="skill-card">
               <div class="skill-top">
                 <div class="skill-badge" aria-hidden="true">F</div>
@@ -370,7 +364,6 @@
               </p>
             </div>
           </div>
-
           <div class="focus-topics">
             <b>Focus areas:</b>
             Soil health &middot; Agribusiness &middot; Share market analysis &middot; Integrated pest management &middot; Field data collection
@@ -392,52 +385,54 @@
             <div class="contact-left">
               <h3>Have a Project or Opportunity?<br />Let's Talk.</h3>
               <p>
-                Have a question, project idea, or opportunity in agriculture,
-                fieldwork, or agribusiness? Send a message anytime.
+                Tap any option below to connect directly—your email, phone
+                number, and profile links are kept hidden from open view.
               </p>
-              <div class="contact-meta">
-                <div><b>Location:</b> Butwal, Nepal</div>
-                <div>
-                  <b>Email:</b>
-                  <a href="mailto:sarojgaire2004@gmail.com">sarojgaire2004@gmail.com</a>
+              <div class="direct-list">
+                <div class="direct-card static">
+                  <span class="direct-label">
+                    <strong>Location</strong>
+                    <small>Butwal, Nepal</small>
+                  </span>
                 </div>
-                <div>
-                  <b>LinkedIn:</b>
-                  <a
-                    href="https://www.linkedin.com/in/saroj-gaire-08b3b53b7"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >linkedin.com/in/saroj-gaire-08b3b53b7</a
-                  >
-                </div>
-                <div>
-                  <b>Phone:</b>
-                  <button type="button" id="showPhone" class="show-phone">
-                    Show phone number
-                  </button>
-                </div>
-                <div>
-                  <b>Instagram:</b>
-                  <a
-                    href="https://www.instagram.com/sarojgaire2004/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >@sarojgaire2004</a
-                  >
-                </div>
-                <div>
-                  <b>Facebook:</b>
-                  <a
-                    href="https://www.facebook.com/sarojgaire2004"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >facebook.com/sarojgaire2004</a
-                  >
-                </div>
+                <button type="button" class="direct-card" data-contact="email" aria-label="Send an email directly">
+                  <span class="direct-label">
+                    <strong>Email</strong>
+                    <small>Tap to send a message</small>
+                  </span>
+                  <span class="direct-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+                <button type="button" class="direct-card" data-contact="phone" aria-label="Call directly">
+                  <span class="direct-label">
+                    <strong>Phone</strong>
+                    <small>Tap to call directly</small>
+                  </span>
+                  <span class="direct-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+                <button type="button" class="direct-card" data-contact="linkedin" aria-label="Open LinkedIn profile">
+                  <span class="direct-label">
+                    <strong>LinkedIn</strong>
+                    <small>Connect directly</small>
+                  </span>
+                  <span class="direct-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+                <button type="button" class="direct-card" data-contact="instagram" aria-label="Open Instagram profile">
+                  <span class="direct-label">
+                    <strong>Instagram</strong>
+                    <small>Open profile</small>
+                  </span>
+                  <span class="direct-arrow" aria-hidden="true">&#8599;</span>
+                </button>
+                <button type="button" class="direct-card" data-contact="facebook" aria-label="Open Facebook profile">
+                  <span class="direct-label">
+                    <strong>Facebook</strong>
+                    <small>Open profile</small>
+                  </span>
+                  <span class="direct-arrow" aria-hidden="true">&#8599;</span>
+                </button>
               </div>
               <div class="signature">Saroj Gaire</div>
             </div>
-
             <form
               class="contact-form"
               id="contactForm"
@@ -479,9 +474,7 @@
       <div class="wrap">
         <div class="foot-row">
           <a class="logo" href="#home">SAROJ GAIRE<span>.</span></a>
-          <a class="foot-mail" href="mailto:sarojgaire2004@gmail.com">
-            sarojgaire2004@gmail.com
-          </a>
+          <a class="foot-mail" href="#contact">Direct Contact</a>
           <span class="foot-copy">
             &copy; 2026 Saroj Gaire. Agriculture and Forestry University, Nepal.
           </span>
@@ -503,7 +496,6 @@
     >
       &#128172; Chat
     </button>
-
     <aside class="chat-panel" id="chatPanel" aria-label="Portfolio Assistant">
       <div class="chat-top">
         <div>
