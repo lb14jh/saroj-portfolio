@@ -961,3 +961,16 @@ footer .foot-mail:hover {
     grid-template-columns: 1fr;
   }
 }
+.show-phone {
+  background: none;
+  border: 1px solid var(--coral);
+  color: var(--coral);
+  padding: 4px 14px;
+  border-radius: 4px;
+  font: 500 0.85rem "Rubik", sans-serif;
+  cursor: pointer;
+}
+.show-phone:hover {
+  background: var(--coral);
+  color: #fff;
+}
