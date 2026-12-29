@@ -13,7 +13,26 @@ if (menuBtn && nav) {
   });
 }
 
-// Switch page so ONLY the selected option is shown (with entrance animation)
+// Rotating hero subtitle
+const roleRotator = document.getElementById("roleRotator");
+if (roleRotator) {
+  const roles = [
+    "Soil Health & Agronomy",
+    "Integrated Pest Management",
+    "Field Research & Surveys",
+    "Agribusiness & Share Markets",
+  ];
+  let roleIdx = 0;
+  setInterval(() => {
+    roleIdx = (roleIdx + 1) % roles.length;
+    roleRotator.style.animation = "none";
+    void roleRotator.offsetWidth;
+    roleRotator.textContent = roles[roleIdx];
+    roleRotator.style.animation = "";
+  }, 3000);
+}
+
+// Switch page so ONLY the selected view shows (with heading & page animation)
 function showPage(id, updateHash = true) {
   const target = document.querySelector(id) || document.getElementById("home");
   if (!target) return;
@@ -41,7 +60,7 @@ function showPage(id, updateHash = true) {
   }
 }
 
-// Handle all internal links (menu, logo, hero buttons, home focus links, breadcrumbs)
+// Handle all internal links
 document.querySelectorAll('a[href^="#"]').forEach((link) => {
   link.addEventListener("click", (e) => {
     const id = link.getAttribute("href");
@@ -59,7 +78,7 @@ if (window.location.hash && document.querySelector(window.location.hash)) {
   showPage(window.location.hash, false);
 }
 
-// Back to top of current page
+// Back to top
 const backTop = document.getElementById("backTop");
 if (backTop) {
   backTop.addEventListener("click", () => {
@@ -73,31 +92,64 @@ document.querySelectorAll(".tabs button").forEach((btn) => {
   btn.addEventListener("click", () => {
     document.querySelectorAll(".tabs button").forEach((b) => {
       b.classList.remove("on");
-      b.setAttribute("aria-pressed", "false");
+      b.setAttribute("aria-selected", "false");
     });
     btn.classList.add("on");
-    btn.setAttribute("aria-pressed", "true");
+    btn.setAttribute("aria-selected", "true");
     if (!gal) return;
     const f = btn.dataset.f;
-    gal.classList.toggle("all-view", f === "all");
     gal.querySelectorAll("figure").forEach((fig) => {
       fig.style.display = f === "all" || fig.dataset.t === f ? "" : "none";
     });
   });
 });
 
-// Chatbot logic: instant replies, friendly tone, strictly from this website
+// Contact form inline AJAX submit (Formspree)
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+const contactSubmit = document.getElementById("contactSubmit");
+
+if (contactForm && formStatus && contactSubmit) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = "Sending...";
+    formStatus.className = "form-status";
+    formStatus.textContent = "";
+
+    try {
+      const res = await fetch(contactForm.action, {
+        method: "POST",
+        body: new FormData(contactForm),
+        headers: { Accept: "application/json" },
+      });
+      if (res.ok) {
+        formStatus.className = "form-status ok";
+        formStatus.textContent = "Message sent! Thank you for reaching out.";
+        contactForm.reset();
+      } else {
+        formStatus.className = "form-status err";
+        formStatus.textContent =
+          "Could not send right now. Please email sarojgaire2004@gmail.com directly.";
+      }
+    } catch {
+      formStatus.className = "form-status err";
+      formStatus.textContent =
+        "Network error. Please email sarojgaire2004@gmail.com directly.";
+    } finally {
+      contactSubmit.disabled = false;
+      contactSubmit.textContent = "Send Message";
+    }
+  });
+}
+
+// Chatbot logic: instant millisecond replies, natural tone, strictly from this site
 const chatBtn = document.getElementById("chatBtn");
 const chatPanel = document.getElementById("chatPanel");
 const chatClose = document.getElementById("chatClose");
 const chatLog = document.getElementById("chatLog");
 const chatForm = document.getElementById("chatForm");
 const chatInput = document.getElementById("chatInput");
-
-if (chatLog) {
-  chatLog.setAttribute("role", "log");
-  chatLog.setAttribute("aria-live", "polite");
-}
 
 function toggleChat(force) {
   if (!chatPanel || !chatBtn) return;
@@ -107,6 +159,10 @@ function toggleChat(force) {
       : !chatPanel.classList.contains("open");
   chatPanel.classList.toggle("open", isOpen);
   chatBtn.setAttribute("aria-expanded", String(isOpen));
+  chatBtn.setAttribute(
+    "aria-label",
+    isOpen ? "Close chat assistant" : "Open chat assistant"
+  );
   if (isOpen && chatInput) {
     chatInput.focus();
   } else if (!isOpen) {
@@ -135,15 +191,13 @@ function addMsg(text, who, link) {
   if (!chatLog) return;
   const div = document.createElement("div");
   div.className = "msg " + who;
-  div.style.whiteSpace = "pre-line";
   div.textContent = text;
 
   if (link) {
     const a = document.createElement("a");
     a.href = "#" + link.id;
+    a.className = "chat-nav-link";
     a.textContent = "Open " + link.title + " \u2192";
-    a.style.cssText =
-      "display:inline-block;margin-top:6px;color:var(--coral);font-weight:600;text-decoration:underline";
     a.addEventListener("click", (e) => {
       e.preventDefault();
       showPage("#" + link.id);
@@ -240,7 +294,7 @@ const TOPIC = {
 };
 
 const KB_SELECTOR =
-  ".hero .txt, .stat-item, .home-focus-head, .focus-box, .cta-banner .wrap, .about-left, .about-right, .card, .port-head h3, figure, .skill-card, .tags, .contact-left > p, .contact-meta > div";
+  ".hero .txt, .stat-item, .home-focus-head, .focus-box, .cta-banner .wrap, .about-left, .about-right, .card, .port-head h3, figure, .skill-card, .focus-topics, .contact-left > p, .contact-meta > div";
 
 function stem(w) {
   if (w.length > 4 && w.endsWith("ies")) return w.slice(0, -3) + "y";
@@ -278,15 +332,6 @@ function expandQuery(q) {
 }
 
 function chunkText(el) {
-  if (el.classList.contains("tags")) {
-    return (
-      "Skills and interests: " +
-      [...el.querySelectorAll("span")]
-        .map((s) => s.textContent.trim())
-        .join(", ") +
-      "."
-    );
-  }
   const c = el.cloneNode(true);
   c.querySelectorAll(
     ".btn, button, .focus-link, .hero-btns, img, .icon, .skill-badge, .crumb, script"
@@ -337,7 +382,6 @@ function buildKB() {
   return kb;
 }
 
-// Pre-build immediately for instant sub-millisecond answers
 const KB = buildKB();
 let lastRanked = [];
 
@@ -395,7 +439,7 @@ function answer(q) {
   if (/\b(cv|resume|curriculum)\b/.test(raw)) {
     lastRanked = [];
     return {
-      text: 'You can download Saroj\'s CV with the "Download CV" button in the top menu.',
+      text: 'You can download Saroj\'s CV using the "Download CV" button in the top menu.',
     };
   }
 
@@ -407,7 +451,9 @@ function answer(q) {
         link: { id: next.c.id, title: next.c.title },
       };
     }
-    return { text: "That's everything I have on that topic. Feel free to ask something else!" };
+    return {
+      text: "That's everything I have on that topic. Feel free to ask something else!",
+    };
   }
 
   const sig = tokens(raw);
@@ -415,7 +461,7 @@ function answer(q) {
   if (topicWord && sig.length <= 2) {
     const id = TOPIC[topicWord];
     const parts = KB.filter(
-      (c) => c.id === id && !c.text.startsWith("Skills and interests")
+      (c) => c.id === id && !c.text.startsWith("Focus areas")
     );
     if (parts.length) {
       lastRanked = [];
@@ -432,17 +478,10 @@ function answer(q) {
 
   if (/\b(who are you|your name|who is saroj|introduce|about yourself|about you)\b/.test(raw)) {
     lastRanked = [];
-    const hero = KB.find(
-      (c) => c.id === "home" && c.text.startsWith("Agriculture student")
-    );
-    if (hero) {
-      return {
-        text:
-          "Saroj Gaire is a BSc Agriculture student at AFU in Nepal. " +
-          shorten(hero.text.replace(/^[^.]*\.\s*I'm Saroj Gaire\.?\s*/, ""), 280),
-        link: { id: "about", title: "About Me" },
-      };
-    }
+    return {
+      text: "Saroj Gaire is a BSc Agriculture student at AFU in Nepal (2023 to present) from Butwal. He focuses on soil health and agribusiness, has hands-on census and IPM experience, and follows the share market in his free time.",
+      link: { id: "about", title: "About Me" },
+    };
   }
 
   const ranked = rank(raw);
