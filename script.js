@@ -11,9 +11,18 @@ if (menuBtn && nav) {
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     menuBtn.textContent = open ? "Close" : "Menu";
   });
+
+  document.addEventListener("click", (e) => {
+    if (nav.classList.contains("open") && !nav.contains(e.target) && !menuBtn.contains(e.target)) {
+      nav.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open menu");
+      menuBtn.textContent = "Menu";
+    }
+  });
 }
 
-// Rotating hero subtitle
+// Rotating hero subtitle (no synchronous reflow)
 const roleRotator = document.getElementById("roleRotator");
 if (roleRotator) {
   const roles = [
@@ -25,36 +34,70 @@ if (roleRotator) {
   let roleIdx = 0;
   setInterval(() => {
     roleIdx = (roleIdx + 1) % roles.length;
-    roleRotator.style.animation = "none";
-    void roleRotator.offsetWidth;
+    roleRotator.classList.add("reset");
     roleRotator.textContent = roles[roleIdx];
-    roleRotator.style.animation = "";
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        roleRotator.classList.remove("reset");
+      });
+    });
   }, 3000);
 }
 
-// Switch page so ONLY the selected view shows (with heading & page animation)
+// Direct one-tap contact buttons (keeps email, phone, and profile URLs hidden)
+function triggerLink(href, external = false) {
+  const a = document.createElement("a");
+  a.href = href;
+  if (external) {
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  }
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+}
+
+const directActions = {
+  email: () => {
+    const u = ["sarojgaire", "2004"].join("");
+    const d = ["gmail", "com"].join(".");
+    triggerLink("mailto:" + u + "@" + d);
+  },
+  phone: () => {
+    const p = ["+977", "97021", "06744"];
+    triggerLink("tel:" + p.join(""));
+  },
+  linkedin: () => triggerLink(["https://www.linkedin.com/in/", "saroj-gaire-08b3b53b7"].join(""), true),
+  instagram: () => triggerLink(["https://www.instagram.com/", "sarojgaire2004/"].join(""), true),
+  facebook: () => triggerLink(["https://www.facebook.com/", "sarojgaire2004"].join(""), true),
+};
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-contact]");
+  if (!btn) return;
+  const action = directActions[btn.dataset.contact];
+  if (action) action();
+});
+
+// Switch page so ONLY the selected view shows
 function showPage(id, updateHash = true) {
   const target = document.querySelector(id) || document.getElementById("home");
   if (!target) return;
   const targetId = "#" + target.id;
-
   pages.forEach((p) => p.classList.remove("active-page"));
-  void target.offsetWidth;
-  target.classList.add("active-page");
-
+  requestAnimationFrame(() => {
+    target.classList.add("active-page");
+  });
   navLinks.forEach((a) => {
     a.classList.toggle("active", a.getAttribute("href") === targetId);
   });
-
   if (nav && menuBtn) {
     nav.classList.remove("open");
     menuBtn.setAttribute("aria-expanded", "false");
     menuBtn.setAttribute("aria-label", "Open menu");
     menuBtn.textContent = "Menu";
   }
-
   window.scrollTo({ top: 0, behavior: "auto" });
-
   if (updateHash && window.location.hash !== targetId) {
     history.pushState(null, "", targetId);
   }
@@ -108,7 +151,6 @@ document.querySelectorAll(".tabs button").forEach((btn) => {
 const contactForm = document.getElementById("contactForm");
 const formStatus = document.getElementById("formStatus");
 const contactSubmit = document.getElementById("contactSubmit");
-
 if (contactForm && formStatus && contactSubmit) {
   contactForm.addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -116,7 +158,6 @@ if (contactForm && formStatus && contactSubmit) {
     contactSubmit.textContent = "Sending...";
     formStatus.className = "form-status";
     formStatus.textContent = "";
-
     try {
       const res = await fetch(contactForm.action, {
         method: "POST",
@@ -130,12 +171,12 @@ if (contactForm && formStatus && contactSubmit) {
       } else {
         formStatus.className = "form-status err";
         formStatus.textContent =
-          "Could not send right now. Please email sarojgaire2004@gmail.com directly.";
+          "Could not send right now. Please tap the Email button to send directly.";
       }
     } catch {
       formStatus.className = "form-status err";
       formStatus.textContent =
-        "Network error. Please email sarojgaire2004@gmail.com directly.";
+        "Network error. Please tap the Email button to send directly.";
     } finally {
       contactSubmit.disabled = false;
       contactSubmit.textContent = "Send Message";
@@ -143,7 +184,7 @@ if (contactForm && formStatus && contactSubmit) {
   });
 }
 
-// Chatbot logic: instant millisecond replies, natural tone, strictly from this site
+// Chatbot logic: instant millisecond replies, natural tone, keeps contact links private
 const chatBtn = document.getElementById("chatBtn");
 const chatPanel = document.getElementById("chatPanel");
 const chatClose = document.getElementById("chatClose");
@@ -192,7 +233,6 @@ function addMsg(text, who, link) {
   const div = document.createElement("div");
   div.className = "msg " + who;
   div.textContent = text;
-
   if (link) {
     const a = document.createElement("a");
     a.href = "#" + link.id;
@@ -206,7 +246,6 @@ function addMsg(text, who, link) {
     div.appendChild(document.createElement("br"));
     div.appendChild(a);
   }
-
   chatLog.appendChild(div);
   chatLog.scrollTop = chatLog.scrollHeight;
 }
@@ -255,12 +294,6 @@ const SYN = {
   address: "location butwal nepal",
   city: "location butwal nepal",
   located: "location butwal nepal",
-  insta: "instagram",
-  ig: "instagram",
-  fb: "facebook",
-  mail: "email",
-  gmail: "email",
-  linkedin: "linkedin",
   project: "fieldwork research trial survey",
   photo: "fieldwork",
   gallery: "fieldwork",
@@ -294,7 +327,7 @@ const TOPIC = {
 };
 
 const KB_SELECTOR =
-  ".hero .txt, .stat-item, .home-focus-head, .focus-box, .cta-banner .wrap, .about-left, .about-right, .card, .port-head h3, figure, .skill-card, .focus-topics, .contact-left > p, .contact-meta > div";
+  ".hero .txt, .stat-item, .home-focus-head, .focus-box, .cta-banner .wrap, .about-left, .about-right, .card, .port-head h3, figure, .skill-card, .focus-topics";
 
 function stem(w) {
   if (w.length > 4 && w.endsWith("ies")) return w.slice(0, -3) + "y";
@@ -363,7 +396,6 @@ function buildKB() {
     const h = sec.querySelector(".page-banner h2, .page-banner h1");
     const title = h ? h.textContent.trim() : "Home";
     sec.querySelectorAll(KB_SELECTOR).forEach((el) => {
-      if (el.querySelector("#showPhone, a[href^='tel:']")) return;
       const text = chunkText(el);
       if (text.length < 12 || seen.has(text)) return;
       seen.add(text);
@@ -429,10 +461,10 @@ function answer(q) {
       text: "Glad that helped! Ask about his experience, fieldwork, skills, or contact info anytime.",
     };
   }
-  if (/\b(phone|mobile|call|whatsapp|telephone|number)\b/.test(raw)) {
+  if (/\b(email|mail|gmail|phone|mobile|call|whatsapp|telephone|number|linkedin|instagram|insta|ig|facebook|fb|contact|reach|hire)\b/.test(raw)) {
     lastRanked = [];
     return {
-      text: 'The phone number is hidden to avoid spam. Open the Contact page and click "Show phone number".',
+      text: "For privacy, email, phone, and social links aren't shown openly. Open the Contact page and tap Email, Phone, LinkedIn, Instagram, or Facebook to connect directly.",
       link: contactLink,
     };
   }
@@ -442,7 +474,6 @@ function answer(q) {
       text: 'You can download Saroj\'s CV using the "Download CV" button in the top menu.',
     };
   }
-
   if (/^(more|tell me more|continue|go on|next|and)$/.test(raw)) {
     const next = lastRanked.shift();
     if (next) {
@@ -465,13 +496,10 @@ function answer(q) {
     );
     if (parts.length) {
       lastRanked = [];
-      let text = parts
+      const text = parts
         .slice(0, 5)
         .map((c) => "\u2022 " + shorten(c.text, 190))
         .join("\n");
-      if (id === "contact") {
-        text += '\n\u2022 Phone: click "Show phone number" on the Contact page.';
-      }
       return { text, link: { id, title: parts[0].title } };
     }
   }
@@ -502,7 +530,6 @@ function answer(q) {
   } else {
     lastRanked = ranked.slice(1, 8);
   }
-
   return { text, link: { id: best.c.id, title: best.c.title } };
 }
 
@@ -526,15 +553,3 @@ if (chatForm && chatInput) {
 document.querySelectorAll("#chatQuick button").forEach((b) => {
   b.addEventListener("click", () => sendQuery(b.textContent || ""));
 });
-
-// Hidden phone number: shows only after the visitor clicks the button
-const showPhone = document.getElementById("showPhone");
-if (showPhone) {
-  showPhone.addEventListener("click", () => {
-    const num = ["+977", "97021", "06744"];
-    const a = document.createElement("a");
-    a.href = "tel:" + num.join("");
-    a.textContent = num[0] + " " + num[1] + num[2];
-    showPhone.replaceWith(a);
-  });
-}
