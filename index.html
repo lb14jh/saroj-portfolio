@@ -6,12 +6,12 @@
     <title>Saroj Gaire | Personal Portfolio</title>
     <meta
       name="description"
-      content="Saroj Gaire, BSc Agriculture student at Agriculture and Forestry University, Nepal. Interests: soil health, agribusiness, fieldwork, and share market analysis."
+      content="Saroj Gaire, BSc Agriculture student at Agriculture and Forestry University, Nepal. Soil health, agribusiness, fieldwork, interactive NPK tools, and share market analysis."
     />
     <meta property="og:title" content="Saroj Gaire | Personal Portfolio" />
     <meta
       property="og:description"
-      content="BSc Agriculture student at Agriculture and Forestry University, Nepal. Soil health, IPM fieldwork, agribusiness, and share market analysis."
+      content="BSc Agriculture student at Agriculture and Forestry University, Nepal. Soil health, IPM fieldwork, interactive NPK calculator, agribusiness, and share market analysis."
     />
     <meta property="og:type" content="website" />
     <meta property="og:image" content="profile.jpg" />
@@ -19,7 +19,7 @@
     <meta name="twitter:title" content="Saroj Gaire | Personal Portfolio" />
     <meta
       name="twitter:description"
-      content="BSc Agriculture student at Agriculture and Forestry University, Nepal. Soil health, agribusiness, and fieldwork."
+      content="BSc Agriculture student at Agriculture and Forestry University, Nepal. Soil health, agribusiness, fieldwork, and field calculators."
     />
     <meta name="twitter:image" content="profile.jpg" />
     <link
@@ -35,434 +35,736 @@
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
-      <div class="wrap">
-        <a class="logo" href="#home">SAROJ GAIRE<span>.</span></a>
-        <button
-          id="menu"
-          type="button"
-          aria-label="Open menu"
-          aria-expanded="false"
-          aria-controls="nav"
-        >
-          Menu
-        </button>
-        <nav id="nav" aria-label="Primary navigation">
-          <a href="#home" class="active">Home</a>
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a href="#gallery">Portfolio</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-          <a class="btn" href="cv.pdf" download>Download CV</a>
+    <header class="site-header" id="siteHeader">
+      <div class="route-glide" id="routeGlide" aria-hidden="true"></div>
+      <div class="wrap header-inner">
+        <a class="logo" href="#home" data-route="home">SAROJ GAIRE<span>.</span></a>
+
+        <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+          <a href="#home" data-route="home">Home</a>
+          <a href="#about" data-route="about">About</a>
+          <a href="#experience" data-route="experience">Experience</a>
+          <a href="#gallery" data-route="gallery">Portfolio</a>
+          <a href="#skills" data-route="skills">Skills</a>
+          <a href="#tools" data-route="tools">Tools</a>
+          <a href="#contact" data-route="contact">Contact</a>
+          <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
         </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            class="search-btn"
+            id="openPaletteBtn"
+            aria-label="Quick search (Ctrl+K)"
+            title="Quick search (Ctrl+K)"
+          >
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <span class="search-label">Search</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <a class="btn btn-primary btn-sm hide-mobile" href="cv.pdf" download>Download CV</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileNav"
+          >
+            Menu
+          </button>
+        </div>
       </div>
+
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation" hidden>
+        <a href="#home" data-route="home">Home</a>
+        <a href="#about" data-route="about">About</a>
+        <a href="#experience" data-route="experience">Experience</a>
+        <a href="#gallery" data-route="gallery">Portfolio</a>
+        <a href="#skills" data-route="skills">Skills</a>
+        <a href="#tools" data-route="tools">Tools</a>
+        <a href="#contact" data-route="contact">Contact</a>
+        <a class="btn btn-primary mobile-cv" href="cv.pdf" download>Download CV</a>
+      </nav>
     </header>
 
     <main>
-      <!-- 1. HOME VIEW -->
-      <section class="page active-page" id="home">
+      <!-- 1. HOME -->
+      <section class="page-view active" id="view-home" data-view="home">
         <div class="hero">
-          <div class="wrap">
-            <div class="txt">
-              <div class="tag-row">
-                <span class="tag">Agriculture student, Nepal</span>
-                <span class="tag-sep" aria-hidden="true">&middot;</span>
-                <span class="role-rotator" id="roleRotator">Soil Health &amp; Agronomy</span>
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="ambient-glow" aria-hidden="true"></div>
+          <div class="wrap hero-inner">
+            <div class="hero-copy">
+              <div class="hero-eyebrow">
+                <span>Agriculture student, Nepal</span>
+                <span class="dot" aria-hidden="true">·</span>
+                <span class="role-window"><span id="roleRotator">Soil Health &amp; Agronomy</span></span>
               </div>
-              <h1 class="animated-heading">I'm Saroj Gaire</h1>
-              <div class="heading-rule" aria-hidden="true"></div>
-              <p>
-                BSc Agriculture student at Agriculture and Forestry University.
-                I focus on soil health and agribusiness, and I follow the share
-                market in my free time.
+              <h1 class="hero-title">
+                <span class="word-mask" style="animation-delay:0ms">I'm</span>
+                <span class="word-mask" style="animation-delay:80ms">Saroj</span>
+                <span class="word-mask" style="animation-delay:160ms">Gaire</span>
+              </h1>
+              <div class="hero-rule" aria-hidden="true"></div>
+              <p class="hero-lead stagger" style="animation-delay:130ms">
+                BSc Agriculture student at Agriculture and Forestry University. I focus on soil health, sustainable crop production, and agribusiness — and follow the share market in my free time.
               </p>
-              <div class="hero-btns">
-                <a class="btn" href="#about">Learn More</a>
-                <a class="btn outline" href="#contact">Hire Me</a>
+              <div class="hero-btns stagger" style="animation-delay:190ms">
+                <button type="button" class="btn btn-primary spring-btn" data-route="about">
+                  Learn More <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" class="btn btn-outline spring-btn" data-route="contact">
+                  Hire Me
+                </button>
               </div>
             </div>
-            <div class="hero-img">
-              <img
-                src="profile.jpg"
-                alt="Portrait of Saroj Gaire outdoors in Nepal"
-                width="900"
-                height="1200"
-                fetchpriority="high"
-              />
+
+            <div class="hero-media">
+              <div class="portrait-frame">
+                <img
+                  src="profile.jpg"
+                  alt="Portrait of Saroj Gaire outdoors in Nepal"
+                  width="900"
+                  height="1200"
+                  fetchpriority="high"
+                />
+              </div>
             </div>
           </div>
         </div>
 
-        <div class="home-stats">
-          <div class="wrap stats-grid">
-            <div class="stat-item">
-              <strong>2023–Present</strong>
-              <span>BSc Agriculture, AFU</span>
+        <div class="stats-bar">
+          <dl class="wrap stats-grid">
+            <div class="stagger" style="animation-delay:140ms">
+              <dt>2023–Present</dt>
+              <dd>BSc Agriculture, AFU</dd>
             </div>
-            <div class="stat-item">
-              <strong>6 Months</strong>
-              <span>Cucumber IPM Program</span>
+            <div class="stagger" style="animation-delay:190ms">
+              <dt>6 Months</dt>
+              <dd>Cucumber IPM, PMAMP</dd>
             </div>
-            <div class="stat-item">
-              <strong>2083 BS (2026)</strong>
-              <span>Economic Census Enumerator</span>
+            <div class="stagger" style="animation-delay:240ms">
+              <dt>2083 BS (2026)</dt>
+              <dd>Economic Census Enumerator</dd>
             </div>
-            <div class="stat-item">
-              <strong>Butwal, Nepal</strong>
-              <span>Soil, Agribusiness &amp; Markets</span>
+            <div class="stagger" style="animation-delay:290ms">
+              <dt>Butwal, Nepal</dt>
+              <dd>Soil, Agribusiness &amp; Markets</dd>
             </div>
-          </div>
+          </dl>
         </div>
 
-        <div class="home-focus">
+        <div class="section section-white">
           <div class="wrap">
-            <div class="home-focus-head">
+            <div class="section-intro">
               <h2>Bridging Sustainable Farming &amp; Smart Business</h2>
-              <p>
-                Combining university agriculture training with real fieldwork
-                and financial market analysis.
-              </p>
+              <p>Combining university agriculture training with real fieldwork and financial market analysis.</p>
             </div>
             <div class="focus-grid">
-              <div class="focus-box">
-                <h3>Soil Health &amp; Agronomy</h3>
-                <p>
-                  Focused on practical crop management, nutrient balance, and
-                  long-term soil fertility.
-                </p>
-                <a class="focus-link" href="#gallery">See Fieldwork &rarr;</a>
-              </div>
-              <div class="focus-box">
-                <h3>Field Surveys &amp; IPM</h3>
-                <p>
-                  Hands-on field experience in Economic Census data collection
-                  and PMAMP cucumber IPM.
-                </p>
-                <a class="focus-link" href="#experience">View Experience &rarr;</a>
-              </div>
-              <div class="focus-box">
-                <h3>Agribusiness &amp; Shares</h3>
-                <p>
-                  Connecting farm productivity with agribusiness economics and
-                  share market analysis.
-                </p>
-                <a class="focus-link" href="#skills">Explore Skills &rarr;</a>
-              </div>
+              <article class="spotlight-card focus-card stagger" style="animation-delay:0ms">
+                <div>
+                  <p class="card-num">01</p>
+                  <h3>Soil Health &amp; Agronomy</h3>
+                  <p>Focused on practical crop management, nutrient balance, and long-term soil fertility.</p>
+                </div>
+                <button type="button" class="text-link" data-route="skills">Explore Skills →</button>
+              </article>
+              <article class="spotlight-card focus-card stagger" style="animation-delay:70ms">
+                <div>
+                  <p class="card-num">02</p>
+                  <h3>Field Surveys &amp; IPM</h3>
+                  <p>Hands-on field experience in Economic Census data collection and PMAMP cucumber IPM.</p>
+                </div>
+                <button type="button" class="text-link" data-route="experience">View Experience →</button>
+              </article>
+              <article class="spotlight-card focus-card stagger" style="animation-delay:140ms">
+                <div>
+                  <p class="card-num">03</p>
+                  <h3>Agri Tools &amp; Markets</h3>
+                  <p>Use the NPK fertilizer calculator, Nepal land unit converter, and crop profit estimator.</p>
+                </div>
+                <button type="button" class="text-link" data-route="tools">Open Field Tools →</button>
+              </article>
             </div>
           </div>
         </div>
 
-        <div class="cta-banner">
-          <div class="wrap">
-            <h2>
-              Open to fieldwork, research, and agribusiness collaborations
-            </h2>
-            <a class="btn" href="#contact">Contact Me Now</a>
+        <div class="cta-strip">
+          <div class="wrap cta-inner">
+            <h2>Open to fieldwork, research &amp; agribusiness collaborations</h2>
+            <button type="button" class="btn btn-primary spring-btn" data-route="contact">
+              Contact Me Now →
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- 2. ABOUT VIEW -->
-      <section class="page" id="about">
+      <!-- 2. ABOUT -->
+      <section class="page-view" id="view-about" data-view="about" hidden>
         <div class="page-banner">
-          <div class="wrap">
-            <h2 class="animated-heading">About Me</h2>
-            <div class="heading-rule" aria-hidden="true"></div>
-            <div class="crumb"><a href="#home">Home</a> / About</div>
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="wrap banner-inner">
+            <h1>About Me</h1>
+            <p class="breadcrumb"><a href="#home" data-route="home">Home</a> <span>/</span> About</p>
           </div>
         </div>
-        <div class="wrap page-body">
+        <div class="wrap section">
           <div class="about-grid">
-            <div class="about-left">
-              <h3>Learning agriculture in the field and the classroom.</h3>
+            <div class="about-copy stagger">
+              <h2>Learning agriculture in the field and the classroom.</h2>
               <p>
-                I study BSc Agriculture at Agriculture and Forestry University
-                (2023 to present). Alongside my classes, I have worked in the
-                field on a national census and a pest management program.
+                I study BSc Agriculture at Agriculture and Forestry University (2023 to present). Alongside coursework in crop production, soil science, and agricultural economics, I have worked directly on a national economic census and a six-month integrated pest management program.
               </p>
-              <p>Healthy soil and sound farm economics go hand in hand.</p>
+              <p>
+                My guiding belief is straightforward: healthy soil and sound farm economics belong together. Whether documenting indigenous crop varieties, running nutrient trials, or tracking market trends, I aim to connect practical agronomy with disciplined analysis.
+              </p>
             </div>
-            <div class="about-right">
-              <h3>Any Questions or Ideas?</h3>
-              <small>Let's talk</small>
-              <button type="button" class="mail-arrow direct-link" data-contact="email">
-                Send an Email <span>&rarr;</span>
+            <div class="about-aside stagger" style="animation-delay:90ms">
+              <h3>Questions, research ideas, or opportunities?</h3>
+              <p>Reach out directly — always open to fieldwork, research, and agribusiness collaborations.</p>
+              <button type="button" class="underline-link" data-contact="email">
+                Send an Email <span>→</span>
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 3. EXPERIENCE VIEW -->
-      <section class="page" id="experience">
+      <!-- 3. EXPERIENCE -->
+      <section class="page-view" id="view-experience" data-view="experience" hidden>
         <div class="page-banner">
-          <div class="wrap">
-            <h2 class="animated-heading">My Experience</h2>
-            <div class="heading-rule" aria-hidden="true"></div>
-            <div class="crumb"><a href="#home">Home</a> / Experience</div>
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="wrap banner-inner">
+            <h1>My Experience</h1>
+            <p class="breadcrumb"><a href="#home" data-route="home">Home</a> <span>/</span> Experience</p>
           </div>
         </div>
-        <div class="wrap page-body">
-          <div class="cards">
-            <div class="card">
-              <div class="icon" aria-hidden="true">&#9998;</div>
-              <h3>Enumerator, Economic Census 2083 BS (2026)</h3>
-              <div class="meta">Field data collection</div>
-              <p>
-                Collected survey data from households and businesses, and
-                recorded responses accurately.
-              </p>
+        <div class="wrap section">
+          <div class="exp-grid">
+            <article class="exp-card stagger" style="animation-delay:0ms">
+              <div class="exp-bg" aria-hidden="true"></div>
+              <div class="exp-content">
+                <span class="exp-num">01</span>
+                <div class="exp-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg>
+                </div>
+                <h2>Enumerator, Economic Census 2083 BS</h2>
+                <p class="exp-meta">Field Data Collection · 2083 BS (2026)</p>
+                <p class="exp-desc">Collected survey data from households and local businesses and recorded responses accurately under census guidelines.</p>
+              </div>
+            </article>
+
+            <article class="exp-card stagger" style="animation-delay:75ms">
+              <div class="exp-bg" aria-hidden="true"></div>
+              <div class="exp-content">
+                <span class="exp-num">02</span>
+                <div class="exp-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M12 20v-8"/><path d="M12 12c0-4 3-7 7-7 0 4-3 7-7 7Z"/><path d="M12 14c0-3-2.5-6-6-6 0 3 2.5 6 6 6Z"/></svg>
+                </div>
+                <h2>Cucumber IPM Program</h2>
+                <p class="exp-meta">PMAMP · 6 months</p>
+                <p class="exp-desc">Worked on integrated pest management in cucumber production, monitoring crops and supporting local farmers with practical guidance.</p>
+              </div>
+            </article>
+
+            <article class="exp-card stagger" style="animation-delay:150ms">
+              <div class="exp-bg" aria-hidden="true"></div>
+              <div class="exp-content">
+                <span class="exp-num">03</span>
+                <div class="exp-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </div>
+                <h2>BSc Agriculture</h2>
+                <p class="exp-meta">Agriculture and Forestry University · 2023 to present</p>
+                <p class="exp-desc">Undergraduate studies covering soil science, nutrient balance, crop production, and agricultural economics.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="exp-footer">
+            <span>Timeline: 2023 — Present (BSc Agriculture, AFU)</span>
+            <button type="button" class="btn btn-outline-dark spring-btn" id="openCvBtn">
+              Preview CV
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. PORTFOLIO / GALLERY -->
+      <section class="page-view" id="view-gallery" data-view="gallery" hidden>
+        <div class="page-banner">
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="wrap banner-inner">
+            <h1>My Fieldwork</h1>
+            <p class="breadcrumb"><a href="#home" data-route="home">Home</a> <span>/</span> Portfolio</p>
+          </div>
+        </div>
+        <div class="wrap section">
+          <div class="filter-bar" role="tablist" aria-label="Filter fieldwork">
+            <button type="button" class="filter-btn active" data-filter="ALL" role="tab" aria-selected="true">All</button>
+            <button type="button" class="filter-btn" data-filter="RESEARCH" role="tab" aria-selected="false">Research</button>
+            <button type="button" class="filter-btn" data-filter="SURVEY" role="tab" aria-selected="false">Survey</button>
+          </div>
+
+          <div class="gallery-grid" id="galleryGrid">
+            <article class="spotlight-card gallery-card" data-category="RESEARCH" data-index="0">
+              <div class="gallery-thumb">
+                <img src="field3.jpg" alt="Hand holding a marigold seedling with soil rootball over experimental research plots in Nepal" width="1200" height="1600" loading="lazy" />
+              </div>
+              <div class="gallery-body">
+                <span class="gallery-tag">Research</span>
+                <h3>Effect of NPK and Farm Manure on Marigold</h3>
+                <p>Field research evaluating the growth response of marigold to balanced NPK fertilizer and farmyard manure treatments across replicated trials.</p>
+              </div>
+            </article>
+
+            <article class="spotlight-card gallery-card" data-category="RESEARCH" data-index="1">
+              <div class="gallery-thumb landscape">
+                <img src="field2.jpg" alt="Agriculture students standing together in a prepared cowpea trial field with hills in the background" width="1280" height="715" loading="lazy" />
+              </div>
+              <div class="gallery-body">
+                <span class="gallery-tag">Research</span>
+                <h3>Varietal Trial on Cowpea</h3>
+                <p>Collaborative varietal trial comparing cowpea performance in prepared field beds with fellow agriculture students in Kaski.</p>
+              </div>
+            </article>
+
+            <article class="spotlight-card gallery-card archival-card" data-category="SURVEY" data-index="2">
+              <div class="archival-thumb">
+                <img src="field1.jpg" alt="Students interacting with a local farmer while documenting indigenous crop varieties in Madi, Kaski" width="206" height="206" loading="lazy" />
+              </div>
+              <div class="gallery-body">
+                <span class="gallery-tag">Survey · Madi, Kaski</span>
+                <h3>Survey and Documentation of Indigenous Crop Varieties</h3>
+                <p>Household and community survey documenting local indigenous crop varieties and seed practices alongside farmers in Madi, Kaski.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SKILLS -->
+      <section class="page-view" id="view-skills" data-view="skills" hidden>
+        <div class="page-banner">
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="wrap banner-inner">
+            <h1>Skills &amp; Interests</h1>
+            <p class="breadcrumb"><a href="#home" data-route="home">Home</a> <span>/</span> Skills</p>
+          </div>
+        </div>
+        <div class="wrap section">
+          <div class="skills-grid">
+            <article class="spotlight-card skill-card stagger" style="animation-delay:0ms">
+              <div class="skill-head">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+                </div>
+                <div>
+                  <h2>Share Market Analysis</h2>
+                  <p class="skill-sub">Financial Markets</p>
+                </div>
+              </div>
+              <p>Analyzing share market trends and company performance to understand broader market behavior and investment fundamentals.</p>
+            </article>
+
+            <article class="spotlight-card skill-card stagger" style="animation-delay:65ms">
+              <div class="skill-head">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 9v12"/></svg>
+                </div>
+                <div>
+                  <h2>Microsoft Office</h2>
+                  <p class="skill-sub">PowerPoint, Excel &amp; Word</p>
+                </div>
+              </div>
+              <p>Using PowerPoint for clear presentations, Excel to organize and calculate trial data, and Word for structured field reports.</p>
+            </article>
+
+            <article class="spotlight-card skill-card stagger" style="animation-delay:130ms">
+              <div class="skill-head">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+                </div>
+                <div>
+                  <h2>Soil Health &amp; Crop Production</h2>
+                  <p class="skill-sub">Core Academic Focus</p>
+                </div>
+              </div>
+              <p>Studying soil fertility, nutrient management, sustainable crop production, and agribusiness at Agriculture and Forestry University.</p>
+            </article>
+
+            <article class="spotlight-card skill-card stagger" style="animation-delay:195ms">
+              <div class="skill-head">
+                <div class="skill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18h8"/><path d="M3 22h18"/><path d="M14 22a7 7 0 1 0 0-14h-1"/><path d="M9 14h2"/><path d="M9 12a2 2 0 0 1-2-2V6h6v4a2 2 0 0 1-2 2Z"/></svg>
+                </div>
+                <div>
+                  <h2>Field Experience &amp; Research</h2>
+                  <p class="skill-sub">IPM, Census &amp; Trials</p>
+                </div>
+              </div>
+              <p>Six months in cucumber integrated pest management under PMAMP, Economic Census enumeration, and hands-on cowpea and marigold trials.</p>
+            </article>
+          </div>
+
+          <div class="skills-footer">
+            <p>
+              <strong>Core focus:</strong> Soil health · Agribusiness · Share market analysis · Integrated pest management · Field data collection
+            </p>
+            <button type="button" class="btn btn-soft spring-btn" data-route="tools">
+              Open Field Tools →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. TOOLS (SEPARATE PAGE) -->
+      <section class="page-view" id="view-tools" data-view="tools" hidden>
+        <div class="page-banner">
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="wrap banner-inner">
+            <h1>Agriculture Toolkit</h1>
+            <p class="breadcrumb"><a href="#home" data-route="home">Home</a> <span>/</span> Tools</p>
+          </div>
+        </div>
+
+        <div class="wrap section">
+          <div class="toolkit-head">
+            <div>
+              <p class="eyebrow-emerald">Interactive Field Tools</p>
+              <h2>Agriculture &amp; Agribusiness Toolkit</h2>
+              <p class="muted">Practical calculators built around soil nutrient planning, Nepal land units, and farm economics.</p>
             </div>
-            <div class="card">
-              <div class="icon" aria-hidden="true">&#10047;</div>
-              <h3>Cucumber IPM Program, PMAMP</h3>
-              <div class="meta">6 months</div>
-              <p>
-                Worked on integrated pest management in cucumber production, and
-                supported local farmers.
-              </p>
+            <div class="tool-tabs" role="tablist" aria-label="Agriculture calculator tools">
+              <button type="button" class="tool-tab active" data-tool="npk" role="tab" aria-selected="true">NPK Calculator</button>
+              <button type="button" class="tool-tab" data-tool="land" role="tab" aria-selected="false">Land Converter</button>
+              <button type="button" class="tool-tab" data-tool="profit" role="tab" aria-selected="false">Profit Estimator</button>
             </div>
-            <div class="card">
-              <div class="icon" aria-hidden="true">&#9733;</div>
-              <h3>BSc Agriculture</h3>
-              <div class="meta">2023 to present</div>
-              <p>
-                Studying crop production, soil science, and agricultural
-                economics at Agriculture and Forestry University.
-              </p>
+          </div>
+
+          <div class="spotlight-card toolkit-card">
+            <!-- NPK CALCULATOR -->
+            <div class="tool-panel active" id="tool-npk">
+              <div class="npk-layout">
+                <div class="npk-inputs">
+                  <div>
+                    <p class="field-group-label">Recommended Dose of NPK (kg/ha)</p>
+                    <div class="grid-3">
+                      <div class="field">
+                        <label for="npkN">N (kg/ha)</label>
+                        <input id="npkN" type="number" min="0" step="1" value="100" />
+                      </div>
+                      <div class="field">
+                        <label for="npkP">P₂O₅ (kg/ha)</label>
+                        <input id="npkP" type="number" min="0" step="1" value="60" />
+                      </div>
+                      <div class="field">
+                        <label for="npkK">K₂O (kg/ha)</label>
+                        <input id="npkK" type="number" min="0" step="1" value="60" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="grid-2">
+                      <div class="field">
+                        <label for="npkArea">Area</label>
+                        <input id="npkArea" type="number" min="0" step="0.01" value="1" />
+                      </div>
+                      <div class="field">
+                        <label for="npkAreaUnit">Area Type</label>
+                        <select id="npkAreaUnit">
+                          <option value="ha" selected>Hectare (ha)</option>
+                          <option value="m2">Square Meters (m²)</option>
+                          <option value="ropani">Ropani (Hill)</option>
+                          <option value="aana">Aana (Hill)</option>
+                          <option value="bigha">Bigha (Terai)</option>
+                          <option value="kattha">Kattha (Terai)</option>
+                          <option value="dhur">Dhur (Terai)</option>
+                          <option value="acre">Acre</option>
+                        </select>
+                      </div>
+                    </div>
+                    <div class="conversion-bar">
+                      <span>Converted to Hectare</span>
+                      <strong id="npkAreaConverted">1 ha = 1 ha (10,000 m²)</strong>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="field-group-label">Fertilizer Type &amp; Nutrient Percentage (%)</p>
+                    <div class="sub-box">
+                      <div class="grid-2">
+                        <div class="field">
+                          <label for="npkNSource">Nitrogen (N) Source</label>
+                          <select id="npkNSource">
+                            <option value="urea" selected>Urea (46% N)</option>
+                            <option value="as">Ammonium Sulfate (21% N)</option>
+                            <option value="can">CAN (26% N)</option>
+                            <option value="custom">Custom N Fertilizer</option>
+                          </select>
+                        </div>
+                        <div class="field">
+                          <label for="npkNPct">N (%)</label>
+                          <input id="npkNPct" type="number" min="0" max="100" step="0.1" value="46" />
+                        </div>
+                      </div>
+
+                      <div class="grid-p-row">
+                        <div class="field">
+                          <label for="npkPSource">Phosphorus (P₂O₅) Source</label>
+                          <select id="npkPSource">
+                            <option value="dap" selected>DAP (18-46-0)</option>
+                            <option value="ssp">SSP (0-16-0)</option>
+                            <option value="tsp">TSP (0-46-0)</option>
+                            <option value="custom">Custom P Fertilizer</option>
+                          </select>
+                        </div>
+                        <div class="field">
+                          <label for="npkPPct">P₂O₅ (%)</label>
+                          <input id="npkPPct" type="number" min="0" max="100" step="0.1" value="46" />
+                        </div>
+                        <div class="field">
+                          <label for="npkPNPct">N in P (%)</label>
+                          <input id="npkPNPct" type="number" min="0" max="100" step="0.1" value="18" />
+                        </div>
+                      </div>
+
+                      <div class="grid-2">
+                        <div class="field">
+                          <label for="npkKSource">Potassium (K₂O) Source</label>
+                          <select id="npkKSource">
+                            <option value="mop" selected>MOP (60% K₂O)</option>
+                            <option value="sop">SOP (50% K₂O)</option>
+                            <option value="custom">Custom K Fertilizer</option>
+                          </select>
+                        </div>
+                        <div class="field">
+                          <label for="npkKPct">K₂O (%)</label>
+                          <input id="npkKPct" type="number" min="0" max="100" step="0.1" value="60" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <p class="field-group-label">Basal Dose Required (Nitrogen %)</p>
+                    <div class="sub-box">
+                      <div class="grid-2">
+                        <div class="field">
+                          <label for="npkBasalN">N Basal (%)</label>
+                          <input id="npkBasalN" type="number" min="0" max="100" step="1" value="50" />
+                        </div>
+                        <div class="field">
+                          <label for="npkTopSplits" id="npkTopSplitsLabel">Remaining 50% N split into</label>
+                          <select id="npkTopSplits">
+                            <option value="1">1 top dress</option>
+                            <option value="2" selected>2 top dressings</option>
+                            <option value="3">3 top dressings</option>
+                            <option value="4">4 top dressings</option>
+                          </select>
+                        </div>
+                      </div>
+                    </div>
+                    <p class="preset-row">
+                      Basal N presets:
+                      <button type="button" class="preset-link basal-preset" data-basal="33.3">1/3 N (33.3%)</button>
+                      <button type="button" class="preset-link basal-preset active" data-basal="50">1/2 N (50%)</button>
+                      <button type="button" class="preset-link basal-preset" data-basal="100">Full N (100%)</button>
+                      <span class="muted">· Full P₂O₅ &amp; K₂O (100%) applied as basal.</span>
+                    </p>
+                  </div>
+
+                  <p class="preset-row">
+                    Quick crop presets:
+                    <button type="button" class="preset-link crop-preset" data-n="100" data-p="60" data-k="60">Marigold (100:60:60)</button>
+                    <button type="button" class="preset-link crop-preset" data-n="140" data-p="40" data-k="100">Cucumber (140:40:100)</button>
+                    <button type="button" class="preset-link crop-preset" data-n="20" data-p="40" data-k="20">Cowpea (20:40:20)</button>
+                  </p>
+                </div>
+
+                <div class="result-panel">
+                  <div>
+                    <p class="result-eyebrow" id="npkSummaryHeading">Total fertilizer needed (1 ha · 10,000 m²)</p>
+                    <dl class="total-grid" id="npkTotals"></dl>
+
+                    <div class="dose-card">
+                      <div class="dose-head">
+                        <strong>Basal Dose</strong>
+                        <span id="npkBasalMeta">At planting (50% N + full P &amp; K)</span>
+                      </div>
+                      <dl class="dose-grid" id="npkBasalValues"></dl>
+                    </div>
+
+                    <div class="dose-card">
+                      <div class="dose-head">
+                        <strong>Top Dressing Dose (N Only)</strong>
+                        <span id="npkTopMeta">Remaining 50% in 2 splits</span>
+                      </div>
+                      <div class="top-total-row">
+                        <div>
+                          <p class="tiny-label" id="npkTopSourceLabel">Total Urea (46% N)</p>
+                          <p class="top-big" id="npkTopTotal">108.7 kg</p>
+                        </div>
+                        <p class="top-each" id="npkTopEach">54.35 kg <span>each</span></p>
+                      </div>
+                      <div class="split-list" id="npkSplitList"></div>
+                    </div>
+                  </div>
+                  <p class="result-note" id="npkNote"></p>
+                </div>
+              </div>
+            </div>
+
+            <!-- LAND CONVERTER -->
+            <div class="tool-panel" id="tool-land" hidden>
+              <div class="land-layout">
+                <div class="land-inputs">
+                  <div class="field">
+                    <label for="landValue">Enter Area</label>
+                    <input id="landValue" type="number" min="0" step="0.1" value="1" />
+                  </div>
+                  <div class="field">
+                    <label for="landUnit">From Unit</label>
+                    <select id="landUnit">
+                      <option value="ropani" selected>Ropani (Hill)</option>
+                      <option value="aana">Aana (Hill)</option>
+                      <option value="bigha">Bigha (Terai)</option>
+                      <option value="kattha">Kattha (Terai)</option>
+                      <option value="dhur">Dhur (Terai)</option>
+                      <option value="m2">Square Meters (m²)</option>
+                      <option value="ha">Hectare (ha)</option>
+                      <option value="acre">Acre</option>
+                    </select>
+                  </div>
+                  <p class="muted small">
+                    Standard Nepal Survey equivalents: 1 Ropani = 16 Aana = 508.74 m² · 1 Bigha = 20 Kattha = 400 Dhur = 6,772.63 m².
+                  </p>
+                </div>
+                <dl class="land-grid" id="landResults"></dl>
+              </div>
+            </div>
+
+            <!-- PROFIT ESTIMATOR -->
+            <div class="tool-panel" id="tool-profit" hidden>
+              <div class="profit-layout">
+                <div class="land-inputs">
+                  <div class="field">
+                    <label for="profitYield">Expected Harvest Yield (kg)</label>
+                    <input id="profitYield" type="number" min="0" step="1" value="450" />
+                  </div>
+                  <div class="field">
+                    <label for="profitPrice">Farm-Gate Market Price (NPR / kg)</label>
+                    <input id="profitPrice" type="number" min="0" step="1" value="65" />
+                  </div>
+                  <div class="field">
+                    <label for="profitCost">Total Input Cost (NPR)</label>
+                    <input id="profitCost" type="number" min="0" step="100" value="14000" />
+                  </div>
+                </div>
+                <div class="result-panel">
+                  <div>
+                    <p class="result-eyebrow">Estimated Farm Return (NPR)</p>
+                    <dl class="profit-grid">
+                      <div>
+                        <dt>Gross Revenue</dt>
+                        <dd id="profitRevenue">NPR 29,250</dd>
+                      </div>
+                      <div>
+                        <dt id="profitNetLabel">Net Profit</dt>
+                        <dd class="gold" id="profitNet">NPR 15,250</dd>
+                      </div>
+                      <div>
+                        <dt>Return on Cost</dt>
+                        <dd id="profitRoi">108.9%</dd>
+                      </div>
+                      <div>
+                        <dt>Break-even Price</dt>
+                        <dd id="profitBreakEven">NPR 31.11/kg</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <p class="result-note">Useful for quick seasonal budgeting across vegetable, floriculture, and legume trials.</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 4. PORTFOLIO / GALLERY VIEW -->
-      <section class="page" id="gallery">
+      <!-- 7. CONTACT -->
+      <section class="page-view" id="view-contact" data-view="contact" hidden>
         <div class="page-banner">
-          <div class="wrap">
-            <h2 class="animated-heading">My Fieldwork</h2>
-            <div class="heading-rule" aria-hidden="true"></div>
-            <div class="crumb"><a href="#home">Home</a> / Portfolio</div>
+          <div class="hero-grid-bg" aria-hidden="true"></div>
+          <div class="wrap banner-inner">
+            <h1>Contact Me</h1>
+            <p class="breadcrumb"><a href="#home" data-route="home">Home</a> <span>/</span> Contact</p>
           </div>
         </div>
-        <div class="wrap page-body">
-          <div class="port-head">
-            <h3>Selected Fieldwork &amp; Research</h3>
-            <div class="tabs" role="tablist" aria-label="Filter fieldwork">
-              <button type="button" class="on" data-f="all" role="tab" aria-selected="true">All</button>
-              <button type="button" data-f="RESEARCH" role="tab" aria-selected="false">Research</button>
-              <button type="button" data-f="SURVEY" role="tab" aria-selected="false">Survey</button>
-            </div>
-          </div>
-          <div class="gal" id="gal">
-            <figure data-t="RESEARCH">
-              <img
-                src="field3.jpg"
-                alt="Hand holding a marigold seedling with soil rootball over experimental research plots"
-                width="1200"
-                height="1600"
-                loading="lazy"
-              />
-              <figcaption>
-                <span>Research</span>
-                Research on the Effect of NPK and Farm Manure on Marigold
-              </figcaption>
-            </figure>
-            <figure data-t="RESEARCH">
-              <img
-                src="field2.jpg"
-                alt="Agriculture students standing together in a cowpea varietal trial field in Kaski"
-                width="1280"
-                height="715"
-                loading="lazy"
-              />
-              <figcaption>
-                <span>Research</span>
-                Varietal Trial on Cowpea
-              </figcaption>
-            </figure>
-            <figure class="gal-archival" data-t="SURVEY">
-              <img
-                src="field1.jpg"
-                alt="Students interacting with a local farmer while documenting indigenous crop varieties in Madi, Kaski"
-                width="206"
-                height="206"
-                loading="lazy"
-              />
-              <figcaption>
-                <span>Survey &middot; Madi, Kaski</span>
-                <strong>Survey and Documentation of Indigenous Crop Varieties in Madi, Kaski</strong>
-                <small>Household and community survey documenting local crop varieties and seed practices alongside farmers.</small>
-              </figcaption>
-            </figure>
-          </div>
-        </div>
-      </section>
+        <div class="wrap section">
+          <div class="contact-grid">
+            <div>
+              <h2>Get in Touch</h2>
+              <p class="muted">
+                Tap any button below to connect directly. Contact addresses and profile handles stay hidden for privacy.
+              </p>
 
-      <!-- 5. SKILLS VIEW -->
-      <section class="page" id="skills">
-        <div class="page-banner">
-          <div class="wrap">
-            <h2 class="animated-heading">Skills &amp; Interests</h2>
-            <div class="heading-rule" aria-hidden="true"></div>
-            <div class="crumb"><a href="#home">Home</a> / Skills</div>
-          </div>
-        </div>
-        <div class="wrap page-body">
-          <div class="skill-cards">
-            <div class="skill-card">
-              <div class="skill-top">
-                <div class="skill-badge" aria-hidden="true">M</div>
-                <div>
-                  <h3>Share Market Analysis</h3>
-                  <span>Financial Markets</span>
+              <div class="direct-grid">
+                <button type="button" class="direct-card" data-contact="email">
+                  <strong>Email</strong>
+                  <span>Tap to compose</span>
+                </button>
+                <button type="button" class="direct-card" data-contact="phone">
+                  <strong>Phone</strong>
+                  <span>Tap to call</span>
+                </button>
+                <button type="button" class="direct-card" data-contact="linkedin">
+                  <strong>LinkedIn</strong>
+                  <span>Open profile</span>
+                </button>
+                <button type="button" class="direct-card" data-contact="instagram">
+                  <strong>Instagram</strong>
+                  <span>Open profile</span>
+                </button>
+                <button type="button" class="direct-card" data-contact="facebook">
+                  <strong>Facebook</strong>
+                  <span>Open profile</span>
+                </button>
+                <div class="direct-card static-card">
+                  <strong>Location</strong>
+                  <span>Butwal, Nepal</span>
                 </div>
               </div>
-              <p>
-                Analyzing share market trends and company performance to
-                understand market behavior.
-              </p>
-            </div>
-            <div class="skill-card">
-              <div class="skill-top">
-                <div class="skill-badge" aria-hidden="true">O</div>
-                <div>
-                  <h3>Microsoft Office</h3>
-                  <span>PowerPoint, Excel &amp; Word</span>
-                </div>
-              </div>
-              <p>
-                Using PowerPoint for presentations, Excel to organize and
-                analyze data, and Word for reports.
-              </p>
-            </div>
-            <div class="skill-card">
-              <div class="skill-top">
-                <div class="skill-badge" aria-hidden="true">S</div>
-                <div>
-                  <h3>Soil Health &amp; Crop Production</h3>
-                  <span>Core Academic Focus</span>
-                </div>
-              </div>
-              <p>
-                Studying soil fertility, nutrient management, crop production,
-                and agribusiness at Agriculture and Forestry University.
-              </p>
-            </div>
-            <div class="skill-card">
-              <div class="skill-top">
-                <div class="skill-badge" aria-hidden="true">F</div>
-                <div>
-                  <h3>Field Experience &amp; Research</h3>
-                  <span>IPM, Census &amp; Trials</span>
-                </div>
-              </div>
-              <p>
-                Six months in cucumber integrated pest management under PMAMP,
-                data collection as a census enumerator, and fieldwork on cowpea
-                and marigold trials.
-              </p>
-            </div>
-          </div>
-          <div class="focus-topics">
-            <b>Focus areas:</b>
-            Soil health &middot; Agribusiness &middot; Share market analysis &middot; Integrated pest management &middot; Field data collection
-          </div>
-        </div>
-      </section>
 
-      <!-- 6. CONTACT VIEW -->
-      <section class="page" id="contact">
-        <div class="page-banner">
-          <div class="wrap">
-            <h2 class="animated-heading">Contact Me</h2>
-            <div class="heading-rule" aria-hidden="true"></div>
-            <div class="crumb"><a href="#home">Home</a> / Contact</div>
-          </div>
-        </div>
-        <div class="wrap page-body">
-          <div class="contact-split">
-            <div class="contact-left">
-              <h3>Have a Project or Opportunity?<br />Let's Talk.</h3>
-              <p>
-                Tap any option below to connect directly—your email, phone
-                number, and profile links are kept hidden from open view.
-              </p>
-              <div class="direct-list">
-                <div class="direct-card static">
-                  <span class="direct-label">
-                    <strong>Location</strong>
-                    <small>Butwal, Nepal</small>
-                  </span>
-                </div>
-                <button type="button" class="direct-card" data-contact="email" aria-label="Send an email directly">
-                  <span class="direct-label">
-                    <strong>Email</strong>
-                    <small>Tap to send a message</small>
-                  </span>
-                  <span class="direct-arrow" aria-hidden="true">&#8599;</span>
-                </button>
-                <button type="button" class="direct-card" data-contact="phone" aria-label="Call directly">
-                  <span class="direct-label">
-                    <strong>Phone</strong>
-                    <small>Tap to call directly</small>
-                  </span>
-                  <span class="direct-arrow" aria-hidden="true">&#8599;</span>
-                </button>
-                <button type="button" class="direct-card" data-contact="linkedin" aria-label="Open LinkedIn profile">
-                  <span class="direct-label">
-                    <strong>LinkedIn</strong>
-                    <small>Connect directly</small>
-                  </span>
-                  <span class="direct-arrow" aria-hidden="true">&#8599;</span>
-                </button>
-                <button type="button" class="direct-card" data-contact="instagram" aria-label="Open Instagram profile">
-                  <span class="direct-label">
-                    <strong>Instagram</strong>
-                    <small>Open profile</small>
-                  </span>
-                  <span class="direct-arrow" aria-hidden="true">&#8599;</span>
-                </button>
-                <button type="button" class="direct-card" data-contact="facebook" aria-label="Open Facebook profile">
-                  <span class="direct-label">
-                    <strong>Facebook</strong>
-                    <small>Open profile</small>
-                  </span>
-                  <span class="direct-arrow" aria-hidden="true">&#8599;</span>
-                </button>
+              <div class="contact-utils">
+                <button type="button" class="btn btn-outline-dark spring-btn" id="saveVcardBtn">Save Contact (.vcf)</button>
+                <button type="button" class="btn btn-soft spring-btn" id="copySiteBtn">Copy Site Link</button>
               </div>
-              <div class="signature">Saroj Gaire</div>
             </div>
-            <form
-              class="contact-form"
-              id="contactForm"
-              action="https://formspree.io/f/mdezggzl"
-              method="POST"
-            >
-              <input
-                type="text"
-                name="name"
-                placeholder="Full Name"
-                aria-label="Full Name"
-                required
-              />
-              <input
-                type="email"
-                name="email"
-                placeholder="Email Address"
-                aria-label="Email Address"
-                required
-              />
-              <textarea
-                name="message"
-                rows="5"
-                placeholder="Your Message"
-                aria-label="Your Message"
-                required
-              ></textarea>
-              <button class="btn" type="submit" id="contactSubmit">
-                Send Message
-              </button>
+
+            <form class="contact-form" id="contactForm" action="https://formspree.io/f/mdezggzl" method="POST">
+              <h3>Send a Message</h3>
+              <div class="field">
+                <label for="cName">Your Name</label>
+                <input id="cName" name="name" type="text" required placeholder="Full name" />
+              </div>
+              <div class="field">
+                <label for="cEmail">Your Email</label>
+                <input id="cEmail" name="email" type="email" required placeholder="you@example.com" />
+              </div>
+              <div class="field">
+                <div class="label-row">
+                  <label for="cMessage">Message</label>
+                  <span class="char-count" id="charCount">0 / 1000</span>
+                </div>
+                <textarea id="cMessage" name="message" rows="5" maxlength="1000" required placeholder="Write your message here..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary spring-btn" id="sendMsgBtn">Send Message</button>
               <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
             </form>
           </div>
@@ -470,65 +772,115 @@
       </section>
     </main>
 
-    <footer>
-      <div class="wrap">
-        <div class="foot-row">
-          <a class="logo" href="#home">SAROJ GAIRE<span>.</span></a>
-          <a class="foot-mail" href="#contact">Direct Contact</a>
-          <span class="foot-copy">
-            &copy; 2026 Saroj Gaire. Agriculture and Forestry University, Nepal.
-          </span>
-          <button class="back-top" id="backTop" type="button" aria-label="Scroll to top">
-            &uarr;
-          </button>
-        </div>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <a class="logo logo-light" href="#home" data-route="home">SAROJ GAIRE<span>.</span></a>
+        <button type="button" class="footer-contact-btn" data-route="contact">Direct Contact</button>
+        <p>&copy; 2026 Saroj Gaire. Agriculture and Forestry University, Nepal.</p>
+        <button type="button" class="to-top" id="toTopBtn" aria-label="Scroll to top">↑</button>
       </div>
     </footer>
 
-    <!-- Floating Chatbot -->
-    <button
-      class="chat-btn"
-      id="chatBtn"
-      type="button"
-      aria-expanded="false"
-      aria-controls="chatPanel"
-      aria-label="Open chat assistant"
-    >
-      &#128172; Chat
-    </button>
-    <aside class="chat-panel" id="chatPanel" aria-label="Portfolio Assistant">
-      <div class="chat-top">
-        <div>
-          <strong>Portfolio Assistant</strong>
-          <small>Chat about Saroj &amp; his work</small>
-        </div>
-        <button class="chat-close" id="chatClose" type="button" aria-label="Close chat">
-          &times;
-        </button>
-      </div>
-      <div class="chat-log" id="chatLog" role="log" aria-live="polite">
-        <div class="msg bot">
-          Hey! Ask me about Saroj's studies, fieldwork, skills, or how to reach him.
+    <!-- Lightbox Modal -->
+    <div class="modal-backdrop" id="lightboxModal" hidden role="dialog" aria-modal="true" aria-label="Fieldwork photo viewer">
+      <div class="lightbox-box">
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+        <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous photo">‹</button>
+        <img id="lightboxImg" src="" alt="" />
+        <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Next photo">›</button>
+        <div class="lightbox-caption">
+          <span id="lightboxCounter">01 / 03</span>
+          <strong id="lightboxTitle"></strong>
+          <p id="lightboxSummary"></p>
         </div>
       </div>
-      <div class="chat-quick" id="chatQuick">
-        <button type="button">Education</button>
-        <button type="button">Experience</button>
-        <button type="button">Fieldwork</button>
-        <button type="button">Skills</button>
-        <button type="button">Contact</button>
+    </div>
+
+    <!-- Command Palette (Ctrl+K) -->
+    <div class="modal-backdrop" id="paletteModal" hidden role="dialog" aria-modal="true" aria-label="Quick command search">
+      <div class="palette-box">
+        <div class="palette-input-row">
+          <input type="text" id="paletteInput" placeholder="Jump to page, NPK calculator, CV, or direct contact..." aria-label="Search commands" />
+          <button type="button" class="palette-close" id="paletteClose" aria-label="Close">×</button>
+        </div>
+        <ul class="palette-list" id="paletteList" role="listbox"></ul>
+        <div class="palette-foot">
+          <span>↑ ↓ to navigate · Enter to open</span>
+          <span>Esc to close</span>
+        </div>
       </div>
-      <form class="chat-input-row" id="chatForm">
-        <input
-          type="text"
-          id="chatInput"
-          placeholder="Say hi or ask about Saroj..."
-          aria-label="Chat message"
-          autocomplete="off"
-        />
-        <button type="submit">Send</button>
-      </form>
-    </aside>
+    </div>
+
+    <!-- CV Preview Modal -->
+    <div class="modal-backdrop" id="cvModal" hidden role="dialog" aria-modal="true" aria-label="CV preview">
+      <div class="cv-box">
+        <div class="cv-head">
+          <div>
+            <h2>Saroj Gaire</h2>
+            <p>BSc Agriculture Student · Agriculture and Forestry University, Nepal</p>
+          </div>
+          <div class="cv-actions">
+            <button type="button" class="btn btn-outline-dark btn-sm" id="printCvBtn">Print</button>
+            <a class="btn btn-primary btn-sm" href="cv.pdf" download>Download PDF</a>
+            <button type="button" class="palette-close" id="cvClose" aria-label="Close">×</button>
+          </div>
+        </div>
+        <div class="cv-body">
+          <section>
+            <h3>Education</h3>
+            <p><strong>BSc Agriculture</strong> — Agriculture and Forestry University, Nepal (2023 to present)</p>
+            <p class="muted small">Coursework in soil science, nutrient management, crop production, and agricultural economics.</p>
+          </section>
+          <section>
+            <h3>Field Experience</h3>
+            <ul>
+              <li><strong>Enumerator, Economic Census 2083 BS (2026)</strong> — Household and business survey data collection and recording.</li>
+              <li><strong>Cucumber IPM Program, PMAMP (6 months)</strong> — Integrated pest management, crop monitoring, and farmer guidance.</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Research &amp; Surveys</h3>
+            <ul>
+              <li>Effect of NPK and Farm Manure on Marigold (Research Trial)</li>
+              <li>Varietal Trial on Cowpea (Kaski Field Site)</li>
+              <li>Survey and Documentation of Indigenous Crop Varieties (Madi, Kaski)</li>
+            </ul>
+          </section>
+          <section>
+            <h3>Skills</h3>
+            <p class="small">Soil health &amp; nutrient management · Field surveys &amp; IPM · Share market analysis · Microsoft Office (Excel, PowerPoint, Word).</p>
+            <p class="muted small">Direct contact links are kept private on the Contact page.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Chat Assistant -->
+    <div class="chat-widget">
+      <div class="chat-panel" id="chatPanel" hidden role="dialog" aria-label="Portfolio assistant">
+        <div class="chat-head">
+          <div>
+            <strong>Portfolio Assistant</strong>
+            <span>Ask about Saroj or field tools</span>
+          </div>
+          <button type="button" id="chatClose" aria-label="Close assistant">×</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-prompts">
+          <button type="button" data-prompt="Education">Education</button>
+          <button type="button" data-prompt="Experience">Experience</button>
+          <button type="button" data-prompt="Tools">Tools</button>
+          <button type="button" data-prompt="Contact">Contact</button>
+        </div>
+        <form class="chat-form" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Ask a question..." autocomplete="off" />
+          <button type="submit" aria-label="Send">→</button>
+        </form>
+      </div>
+      <button type="button" class="chat-fab" id="chatToggle" aria-label="Open assistant">Chat</button>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
     <script src="script.js"></script>
   </body>
